@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.3
+
+- Remove external-link arrows from the UzDe project and six social cards.
+- Preserve link targets and refresh offline cache.
+
+## 5.2
+
+- Refine the Open Graph image using the original technology visualization.
+
 ## 5.1
 
 - Fit all travel flags on one mobile row.
