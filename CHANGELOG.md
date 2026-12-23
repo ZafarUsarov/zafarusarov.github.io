@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.6.1
+
+- Replace system theme monitor with a sun/moon icon.
+- Refine QR dialog close control and initial focus while retaining keyboard focus visibility.
+- Restore full PWA display name and iOS title.
+- Refresh offline cache.
+
 ## 5.6
 
 - Add localized offline status and feedback for external links.
