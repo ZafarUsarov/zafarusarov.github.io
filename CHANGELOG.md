@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.6
+
+- Add localized offline status and feedback for external links.
+- Keep local QR, contact and sharing actions available.
+- Clear offline feedback when connectivity returns.
+- Refresh offline cache version.
+
 ## 5.5
 
 - Replace competency numbers with inline SVG icons.

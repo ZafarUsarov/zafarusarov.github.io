@@ -85,3 +85,6 @@
 .skill p,.social small{font-size:12px;line-height:1.5;color:var(--muted)}
 .skill h3{margin:12px 0 5px}
 @media(max-width:650px){.skill{min-height:0;padding:14px 15px;display:flex;flex-direction:column;justify-content:flex-start}.skill h3{margin:8px 0 4px}.skills{gap:12px}.skill-icon{flex-shrink:0}}
+
+/* V5.6: offline feedback, using existing theme tokens. */
+#offlineNotice{display:flex;align-items:center;gap:8px;margin:12px 0;padding:9px 12px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px}#offlineNotice[hidden]{display:none}#offlineNotice svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}#offlineToast{position:fixed;z-index:100;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:12px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;box-shadow:0 6px 24px #0002;opacity:0;visibility:hidden;pointer-events:none}#offlineToast.visible{opacity:1;visibility:visible}

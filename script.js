@@ -29,3 +29,19 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
 
 document.querySelector('#quickQR').onclick=()=>shareDialog.showModal();
 document.querySelector('#quickCopy').onclick=async()=>{try{await navigator.clipboard.writeText(publicUrl);document.querySelector('#status').textContent=words[lang].copied;const label=document.querySelector('#quickCopy span');label.textContent=words[lang].copied;setTimeout(()=>label.textContent=words[lang].quickLink,1800)}catch{window.prompt('URL',publicUrl)}};
+
+// Offline UX: keep local actions available and explain external navigation.
+(()=>{
+ const notice=document.querySelector('#offlineNotice'), toast=document.querySelector('#offlineToast');
+ const messages={de:['Offline-Modus','Zum Öffnen dieses Links ist eine Internetverbindung erforderlich.'],en:['Offline mode','An internet connection is required to open this link.'],uz:['Offline rejim','Ushbu havolani ochish uchun internet kerak.']};
+ let timer;
+ const clear=()=>{clearTimeout(timer);toast.classList.remove('visible');toast.textContent=''};
+ const sync=()=>{notice.hidden=navigator.onLine!==false;notice.querySelector('span').textContent=messages[lang][0];clear()};
+ window.addEventListener('online',sync);window.addEventListener('offline',sync);
+ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',sync));
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');if(!a||navigator.onLine!==false)return;
+  const url=new URL(a.href,location.href);if(!['http:','https:'].includes(url.protocol)||url.origin===location.origin)return;
+  e.preventDefault();clear();toast.textContent=messages[lang][1];toast.classList.add('visible');timer=setTimeout(clear,4200);
+ });sync();
+})();
