@@ -39,3 +39,14 @@
 .hero[data-mode="tech"] #techInfo{align-self:start;margin-top:0}
 .hero[data-mode="tech"] .hero-details{bottom:51px;height:76px}
 @media(max-width:600px){.hero[data-mode="tech"] .hero-details{bottom:46px;height:105px}.hero[data-mode="tech"] #techInfo{margin-top:0}.hero canvas{mask-image:linear-gradient(to bottom,#000 92%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 92%,transparent 100%)}}
+
+/* V4.6: balanced composition; stable outer hero, mode-specific interior */
+.hero[data-mode="tech"] canvas{height:calc(100% - 88px)}
+.hero[data-mode="tech"] .hero-details{bottom:48px;height:34px;align-items:center}
+.hero[data-mode="tech"] #techInfo{align-self:center;margin:0}
+@media(max-width:600px){
+ .hero[data-mode="tech"] canvas{height:calc(100% - 90px)}
+ .hero[data-mode="tech"] .hero-details{bottom:49px;height:35px;align-items:center}
+ .hero[data-mode="tech"] #techInfo{align-self:center;margin:0}
+ .hero[data-mode="travel"] canvas{height:calc(100% - 148px)}
+}
