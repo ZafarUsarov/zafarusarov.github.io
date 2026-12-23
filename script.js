@@ -19,7 +19,7 @@ canvas.addEventListener('pointerleave',()=>{if(!drag)tx=ty=0;});button.onclick=(
 
 const shareDialog=document.querySelector('#shareDialog');
 const publicUrl='https://zafarusarov.github.io/';
-document.querySelector('#share').onclick=()=>shareDialog.showModal();
+
 document.querySelector('#closeShare').onclick=()=>shareDialog.close();
 document.querySelector('#copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(publicUrl);document.querySelector('#dialogStatus').textContent=words[lang].copied}catch{window.prompt('URL',publicUrl)}};
 document.querySelector('#nativeShare').hidden=!navigator.share;

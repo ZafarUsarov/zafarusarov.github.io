@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.4
+
+- Restore native profile sharing with clipboard fallback.
+- Keep QR dialog on its dedicated button.
+- Refresh offline cache version.
+
 ## 5.3
 
 - Remove external-link arrows from the UzDe project and six social cards.
