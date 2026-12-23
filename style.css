@@ -33,3 +33,9 @@
 .hero-tabs{margin-top:5px;gap:6px}
 .hero-tabs button{height:28px;font-size:11px}
 @media(max-width:600px){.hero{height:390px}.hero canvas{height:calc(100% - 148px)}.hero-details{height:105px;bottom:46px}.hero-details strong{font-size:16px}#flags{max-width:260px;gap:4px}.hero-tabs button{height:27px}}
+
+/* V4.5 focused ambient light and compact technology caption */
+.hero{background:#111816}
+.hero[data-mode="tech"] #techInfo{align-self:start;margin-top:0}
+.hero[data-mode="tech"] .hero-details{bottom:51px;height:76px}
+@media(max-width:600px){.hero[data-mode="tech"] .hero-details{bottom:46px;height:105px}.hero[data-mode="tech"] #techInfo{margin-top:0}.hero canvas{mask-image:linear-gradient(to bottom,#000 92%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 92%,transparent 100%)}}
