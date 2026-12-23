@@ -95,3 +95,7 @@
 #closeShare:focus-visible{outline:2px solid #a5eac5;outline-offset:3px}
 #shareTitle:focus,#shareDialog:focus{outline:none}
 #shareTitle{margin-top:24px}
+
+/* V5.6.2: preserve typography while allowing long labels to wrap. */
+.skill,.social{min-width:0}
+.skill h3,.skill p,.social strong,.social small{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal;hyphens:auto}

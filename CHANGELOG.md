@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.6.2
+
+- Use Business IT as the competency title in all three languages.
+- Allow long competency and social labels to wrap without reducing font sizes.
+- Refresh offline cache.
+
 ## 5.6.1
 
 - Replace system theme monitor with a sun/moon icon.
