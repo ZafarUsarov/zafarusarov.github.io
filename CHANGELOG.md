@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.5
+
+- Replace competency numbers with inline SVG icons.
+- Match social card typography and reduce mobile competency spacing.
+- Refresh offline cache version.
+
 ## 5.4
 
 - Restore native profile sharing with clipboard fallback.
