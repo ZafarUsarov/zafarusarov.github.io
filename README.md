@@ -42,3 +42,9 @@ Hosted on GitHub Pages from the `main` branch, repository root. Changes are publ
 ## Maintainer
 
 [Zafar Usarov](https://github.com/ZafarUsarov)
+
+## Additional features
+
+The share dialog provides a QR code and vCard. The web app manifest and service worker support installation and offline access after the first visit. Search metadata and a social preview are included.
+
+The CI workflow checks JavaScript syntax and local HTML references.

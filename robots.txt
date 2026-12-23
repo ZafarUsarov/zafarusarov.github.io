@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zafarusarov.github.io/sitemap.xml
