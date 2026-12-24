@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.7.1
+
+- Route both professional profile links to German for DE/EN and Uzbek for UZ.
+- Refresh offline cache.
+
 ## 5.7
 
 - Replace the header wordmark with a grayscale portrait linking to the professional profile.
