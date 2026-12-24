@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.7
+
+- Replace the header wordmark with a grayscale portrait linking to the professional profile.
+- Add ProfilePage and Person metadata, portrait and expertise.
+- Improve static English metadata, competency text and crawlable social links.
+- Refresh sitemap formatting and offline cache.
+- Keep existing client-side language switching; independent localized URLs remain future work.
+
 ## 5.6.2
 
 - Use Business IT as the competency title in all three languages.
