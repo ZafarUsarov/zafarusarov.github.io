@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.7.6
+- Rename expertise headings in DE, EN and UZ.
+- Remove decorative numbering from section and experience labels.
+- Refresh the PWA cache.
+
+## 5.7.5
+- Remove decorative intro and footer labels in all three languages.
+- Preserve the name, professional text, copyright and existing functionality.
+- Refresh the PWA cache.
+
 ## 5.7.4
 - Remove social card subtitles in all languages while preserving icons, names and links.
 - Refresh the PWA cache.
