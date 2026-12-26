@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.7.4
+- Remove social card subtitles in all languages while preserving icons, names and links.
+- Refresh the PWA cache.
+
+## 5.7.3
+
+- Apply the proposed Uzbek Latin letter forms Ō, Ğ, Ş and Ç to localized interface strings, country labels and offline messages.
+- Preserve language routing, brand names and other locales.
+- Refresh offline cache.
+
 ## 5.7.2
 
 - Refine Uzbek interface wording and Latin orthography.
