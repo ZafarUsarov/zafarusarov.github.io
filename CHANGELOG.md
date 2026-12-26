@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.7.2
+
+- Refine Uzbek interface wording and Latin orthography.
+- Rename the project website link in all three languages.
+- Localize animation, theme and accessibility labels.
+- Refresh offline cache.
+
 ## 5.7.1
 
 - Route both professional profile links to German for DE/EN and Uzbek for UZ.
