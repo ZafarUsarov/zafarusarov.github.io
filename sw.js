@@ -1,5 +1,5 @@
-const CACHE = 'zu-v5.7.9';
-const FILES = ['./','./index.html','./style.css?v=5.7.9','./script.js?v=5.7.9','./favicon.svg','./uzde-logo.webp','./qr-code.svg','./contact.vcf','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png','./assets/zafar-usarov.webp'];
+const CACHE = 'zu-v5.7.10';
+const FILES = ['./','./index.html','./style.css?v=5.7.10','./script.js?v=5.7.10','./favicon.svg','./uzde-logo.webp','./qr-code.svg','./contact.vcf','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png','./assets/zafar-usarov.webp'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url => new Request(url,{cache:'reload'})))));
 });

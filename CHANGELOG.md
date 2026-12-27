@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.7.10
+- Lower UzDe project links by 10 CSS pixels on desktop and mobile.
+- Refresh versioned offline assets.
+
 ## 5.7.9
 - Reduce the travel flag spacing above the progress track.
 - Refresh versioned offline assets.
