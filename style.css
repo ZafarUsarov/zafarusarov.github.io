@@ -103,11 +103,11 @@
 /* 5.7 Personal identity */
 .portrait-link{display:block;flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);overflow:hidden;background:#202020}.portrait-link img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:grayscale(100%)}@media(max-width:650px){.portrait-link{width:44px;height:44px}}
 
-/* V5.7.8: separate travel metadata from the progress track. */
-.hero[data-mode="travel"] .hero-details{bottom:62px;height:auto;display:block}
-.hero[data-mode="travel"] canvas{height:calc(100% - 135px)}
+/* V5.7.9: compact travel metadata with an 8px gap above the progress track. */
+.hero[data-mode="travel"] .hero-details{bottom:calc(10px + 28px + 5px + 2px + 8px);height:auto;display:block}
+.hero[data-mode="travel"] canvas{height:calc(100% - 126px)}
 #flags{flex-wrap:nowrap}
-@media(max-width:650px){
- .hero[data-mode="travel"] .hero-details{bottom:60px;height:auto}
- .hero[data-mode="travel"] canvas{height:calc(100% - 145px)}
+@media(max-width:600px){
+ .hero[data-mode="travel"] .hero-details{bottom:calc(10px + 27px + 5px + 2px + 8px)}
+ .hero[data-mode="travel"] canvas{height:calc(100% - 137px)}
 }

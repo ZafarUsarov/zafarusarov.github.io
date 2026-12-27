@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.7.9
+- Reduce the travel flag spacing above the progress track.
+- Refresh versioned offline assets.
+
 ## 5.7.8
 - Replace the system theme symbol with a monitor and correct the sun icon.
 - Separate travel flags from the progress track on desktop and mobile.
