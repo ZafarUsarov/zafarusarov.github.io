@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.7.8
+- Replace the system theme symbol with a monitor and correct the sun icon.
+- Separate travel flags from the progress track on desktop and mobile.
+- Bump offline cache version to test smart PWA updates.
+
 ## 5.7.7
 - Add localized PWA update prompt with Update and Later actions.
 - Check for updates on launch, foreground return, reconnect and every minute while visible.
