@@ -30,7 +30,60 @@ document.querySelector('#copyLink').onclick=async()=>{try{await navigator.clipbo
 document.querySelector('#nativeShare').hidden=!navigator.share;
 document.querySelector('#nativeShare').onclick=async()=>{try{await navigator.share({title:'Zafar Usarov',url:publicUrl})}catch(e){if(e.name!=='AbortError')document.querySelector('#copyLink').click()}};
 let installEvent;const installButton=document.querySelector('#installApp');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;installButton.hidden=false});installButton.onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null;installButton.hidden=true}};window.addEventListener('appinstalled',()=>{installButton.hidden=true});
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));
+if ('serviceWorker' in navigator) {
+  const sw = navigator.serviceWorker;
+  const panel = document.querySelector('#pwaUpdate');
+  const message = document.querySelector('#pwaUpdateText');
+  const accept = document.querySelector('#pwaApply');
+  const later = document.querySelector('#pwaLater');
+  const labels = {
+    de: ['App-Update','Neue Version verfügbar','Aktualisieren','Später','Aktualisierung läuft …','Update nicht möglich. Bitte erneut versuchen.'],
+    en: ['App update','A new version is available','Update','Later','Updating …','Update failed. Please try again.'],
+    uz: ['Ilova yangilanişi','Yangi versiya mavjud','Yangilaş','Keyinroq','Yangilanmoqda …','Yangilab bōlmadi. Qayta urinib kōring.']
+  };
+  let registration, dismissed = false, applying = false, failed = false, timer;
+  let controller = sw.controller;
+  function renderUpdate() {
+    const t = labels[lang] || labels.en;
+    panel.setAttribute('aria-label', t[0]);
+    message.textContent = t[applying ? 4 : failed ? 5 : 1];
+    accept.textContent = t[2]; later.textContent = t[3];
+    accept.disabled = later.disabled = applying;
+    panel.hidden = !(registration && registration.waiting && !dismissed);
+  }
+  new MutationObserver(renderUpdate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  sw.addEventListener('controllerchange', () => {
+    const previous = controller; controller = sw.controller;
+    if (previous && controller && previous !== controller) { clearTimeout(timer); location.reload(); }
+  });
+  accept.onclick = () => {
+    if (!registration || !registration.waiting || applying) return;
+    applying = true; failed = false; renderUpdate();
+    timer = setTimeout(() => { applying = false; failed = true; renderUpdate(); }, 15000);
+    registration.waiting.postMessage({type:'SKIP_WAITING'});
+  };
+  later.onclick = () => { dismissed = true; renderUpdate(); };
+  async function checkUpdate() {
+    if (!registration || !navigator.onLine) return;
+    try { await registration.update(); } catch (_) {} renderUpdate();
+  }
+  window.addEventListener('load', async () => {
+    try {
+      registration = await sw.register('./sw.js', {updateViaCache:'none'});
+      function watch(worker) {
+        if (!worker) return;
+        worker.addEventListener('statechange', () => {
+          if (worker.state === 'installed' && sw.controller) { dismissed = false; failed = false; renderUpdate(); }
+        });
+      }
+      registration.addEventListener('updatefound', () => watch(registration.installing));
+      watch(registration.installing); renderUpdate(); checkUpdate();
+      window.addEventListener('online', checkUpdate);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
+      setInterval(() => { if (!document.hidden) checkUpdate(); }, 60000);
+    } catch (error) { console.warn('PWA registration:', error); }
+  });
+}
 
 document.querySelector('#quickQR').onclick=()=>shareDialog.showModal();
 document.querySelector('#quickCopy').onclick=async()=>{try{await navigator.clipboard.writeText(publicUrl);document.querySelector('#status').textContent=words[lang].copied;const label=document.querySelector('#quickCopy span');label.textContent=words[lang].copied;setTimeout(()=>label.textContent=words[lang].quickLink,1800)}catch{window.prompt(uiLabels[lang].url,publicUrl)}};

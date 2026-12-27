@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.7.7
+- Add localized PWA update prompt with Update and Later actions.
+- Check for updates on launch, foreground return, reconnect and every minute while visible.
+- Activate waiting service worker on confirmation and reload controlled pages.
+- Keep versioned offline assets consistent and preserve local preferences.
+
 ## 5.7.6
 - Rename expertise headings in DE, EN and UZ.
 - Remove decorative numbering from section and experience labels.

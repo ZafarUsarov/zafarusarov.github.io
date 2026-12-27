@@ -1,1 +1,20 @@
-const CACHE='zu-v5.7.6';const FILES=['./','./index.html','./style.css?v=5.7.6','./script.js?v=5.7.6','./favicon.svg','./uzde-logo.webp','./qr-code.svg','./contact.vcf','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png','./assets/zafar-usarov.webp'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('zu-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).catch(async()=>await caches.match(e.request)||(e.request.mode==='navigate'?await caches.match('./index.html'):Response.error())))});
+const CACHE = 'zu-v5.7.7';
+const FILES = ['./','./index.html','./style.css?v=5.7.7','./script.js?v=5.7.7','./favicon.svg','./uzde-logo.webp','./qr-code.svg','./contact.vcf','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png','./assets/zafar-usarov.webp'];
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url => new Request(url,{cache:'reload'})))));
+});
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') event.waitUntil(self.skipWaiting());
+});
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('zu-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    if (request.mode === 'navigate') return (await cache.match('./index.html')) || fetch(request);
+    return (await cache.match(request)) || fetch(request);
+  })());
+});
